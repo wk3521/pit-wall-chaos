@@ -1,0 +1,5 @@
+services:
+  replay:
+    build: ./replay
+  redis:
+    image: redis:8
