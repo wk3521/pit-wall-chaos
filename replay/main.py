@@ -1,7 +1,9 @@
 import json
 import os
 import time
+
 from urllib.request import urlopen
+import redis
 
 LAP_CACHE_FILE = "cache/laps.json"
 DRIVER_CACHE_FILE = "cache/drivers.json"
@@ -43,8 +45,11 @@ for lap in laps:
     if lap["driver_number"] == KIMI_NUM:
         kimi_laps.append(lap)
 
+r = redis.Redis(host="redis", port=6379)
+
 for lap in kimi_laps:
     time.sleep(lap['lap_duration'] / REPLAY_SPEED)
+    r.xadd("laps", {"data": json.dumps(lap)})
     print(f"--- Lap #{lap['lap_number']} ---")
     print(f"Start: {lap['date_start']}")
     print(f"Lap Time: {lap['lap_duration']} sec")
