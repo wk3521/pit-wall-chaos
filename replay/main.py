@@ -36,8 +36,6 @@ if not os.path.exists(LAP_CACHE_FILE) or not os.path.exists(DRIVER_CACHE_FILE):
 
 with open(LAP_CACHE_FILE, "r") as file:
     laps = json.load(file)
-with open(DRIVER_CACHE_FILE, "r") as file:
-    drivers = json.load(file)
 
 kimi_laps = []
 
