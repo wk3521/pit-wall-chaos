@@ -3,8 +3,12 @@ services:
     build: ./replay
   worker:
     build: ./worker
+    restart: on-failure
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}  
     depends_on:
       - redis
+      - postgres
   redis:
     image: redis:8
   postgres:

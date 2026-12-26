@@ -22,7 +22,7 @@ except redis.ResponseError:
 while True:
     # consumer in consumer group process each lap
     messages = r.xreadgroup("workers", "worker-1", {"laps": ">"}, count=1, block=5000)
-    
+
     for stream, entries in messages:
         for message_id, fields in entries:
             lap = json.loads(fields["data"])
