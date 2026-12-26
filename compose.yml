@@ -1,6 +1,10 @@
 services:
   replay:
     build: ./replay
+  worker:
+    build: ./worker
+    depends_on:
+      - redis
   redis:
     image: redis:8
   postgres:
